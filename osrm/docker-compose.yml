@@ -1,0 +1,10 @@
+# Local OSRM walking router. Build the data first with osrm/setup.ps1.
+services:
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:v6.0.0
+    command: osrm-routed --algorithm mld /data/region.osrm
+    volumes:
+      - ./data:/data
+    ports:
+      - "5050:5000"
+    restart: unless-stopped

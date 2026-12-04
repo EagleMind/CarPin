@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# OSRM map data and generated routing graph
+osrm/data/
