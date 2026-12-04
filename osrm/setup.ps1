@@ -1,4 +1,4 @@
-# Builds a local OSRM walking-route server for Parkhere.
+# Builds a local OSRM walking-route server for CarPin.
 #   .\osrm\setup.ps1                      # Tunisia (default)
 #   .\osrm\setup.ps1 -Region europe/germany/berlin
 # Re-run it to refresh the map data. Then: docker compose -f osrm/docker-compose.yml up -d

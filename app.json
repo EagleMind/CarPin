@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Parkhere",
-    "slug": "Parkhere",
+    "name": "CarPin",
+    "slug": "CarPin",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.parkhere.app"
+      "bundleIdentifier": "com.carpin.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.parkhere.app",
+      "package": "com.carpin.app",
       "permissions": [
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -39,7 +39,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Parkhere uses your location to save where you parked and guide you back to your car."
+          "locationWhenInUsePermission": "CarPin uses your location to save where you parked and guide you back to your car."
         }
       ],
       "expo-font",
@@ -52,7 +52,7 @@
         }
       ]
     ],
-    "scheme": "parkhere",
+    "scheme": "carpin",
     "backgroundColor": "#0E1116"
   }
 }

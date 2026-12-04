@@ -97,11 +97,11 @@ export default function HomeScreen() {
     try {
       const perm = await Location.requestForegroundPermissionsAsync();
       if (!perm.granted) {
-        setError(perm.canAskAgain ? 'Location permission is needed to save your spot.' : 'Location is turned off for Parkhere. Tap to open Settings.');
+        setError(perm.canAskAgain ? 'Location permission is needed to save your spot.' : 'Location is turned off for CarPin. Tap to open Settings.');
         return;
       }
       if (precisionOf(perm) === 'approximate') {
-        setError('Precise Location is off, so Parkhere can only see your general area. Tap to turn it on in Settings.');
+        setError('Precise Location is off, so CarPin can only see your general area. Tap to turn it on in Settings.');
         return;
       }
       await ensureHighAccuracyMode();
@@ -164,7 +164,7 @@ export default function HomeScreen() {
           <>
             <View style={styles.hero}>
               <Text style={[type.largeTitle, { color: t.label }]}>Just parked?</Text>
-              <Text style={[type.callout, { color: t.secondary, marginTop: 6 }]}>Save this spot and Parkhere will walk you back to it.</Text>
+              <Text style={[type.callout, { color: t.secondary, marginTop: 6 }]}>Save this spot and CarPin will walk you back to it.</Text>
             </View>
             <View style={[styles.center, { flex: 1 }]}>
               <SaveDial saving={saving} onPress={onSave} />

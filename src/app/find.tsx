@@ -112,7 +112,7 @@ export default function FindScreen() {
     );
   } else if (g.status === 'permission-denied') {
     body = (
-      <Message title="Location Needed" body="Parkhere needs your location to guide you back to your car.">
+      <Message title="Location Needed" body="CarPin needs your location to guide you back to your car.">
         <Button kind="primary" label="Open Settings" onPress={() => Linking.openSettings()} />
         <Button label="Try Again" onPress={g.retry} />
       </Message>

@@ -1,4 +1,4 @@
-# Parkhere
+# CarPin
 
 **Save where you parked with one tap, then walk back to it by following one big arrow.**
 
@@ -15,7 +15,7 @@ The usual tools don't fit this job:
 
 ## The solution
 
-Parkhere does one thing: it gets you back to your car on foot, with no map to read.
+CarPin does one thing: it gets you back to your car on foot, with no map to read.
 
 1. **Save.** Tap *Save Parking Spot*. The app listens to GPS for a few seconds, rejects bad fixes and averages the good ones, so the saved spot is better than a single reading. It's stored on the phone, with the time you parked.
 2. **Find.** Tap *Find My Car*. You get a large arrow, the distance left (metres/km or feet/miles), and plain cues like *"Turn left in 15 m"*, *"Continue straight"* and *"You have arrived"*.
