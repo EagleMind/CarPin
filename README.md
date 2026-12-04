@@ -1,6 +1,31 @@
 # Parkhere
 
-Save where you parked with one tap, then walk back to it with a single big arrow. There is no map: just turn-by-turn cues that follow real footpaths.
+**Save where you parked with one tap, then walk back to it by following one big arrow.**
+
+## The problem
+
+You park in a big lot, a stadium, a mall garage or an unfamiliar neighbourhood. Two hours later you have no idea where the car is.
+
+The usual tools don't fit this job:
+
+- **Map apps** can drop a pin, but then you're reading a map on a small screen, working out which way you're facing, and getting walking directions built for streets, not parking lots.
+- **"Car finder" apps** usually draw a straight line to the car. A straight line runs through buildings, fences and highways, and it says nothing about where to turn.
+- **Phone GPS lies at close range.** A fix can be 10–30 m off, so many apps say "you've arrived" while the car is still a row away, or point the wrong way when you're standing next to it.
+- **The phone's compass is easily thrown off** by cars, steel structures and the phone itself, so the arrow can point confidently in the wrong direction.
+
+## The solution
+
+Parkhere does one thing: it gets you back to your car on foot, with no map to read.
+
+1. **Save.** Tap *Save Parking Spot*. The app listens to GPS for a few seconds, rejects bad fixes and averages the good ones, so the saved spot is better than a single reading. It's stored on the phone, with the time you parked.
+2. **Find.** Tap *Find My Car*. You get a large arrow, the distance left (metres/km or feet/miles), and plain cues like *"Turn left in 15 m"*, *"Continue straight"* and *"You have arrived"*.
+3. **Follow real paths.** The arrow follows an actual walking route from OpenStreetMap, so it bends around buildings and fences and tells you where to turn. If you wander off the route, it reroutes.
+4. **Trust the arrow.** Your position is filtered to smooth out GPS jumps. The compass is corrected by your real walking direction, which cancels magnetic interference. Near the car the arrow switches to pointing straight at it, and it fades when GPS is too imprecise to point reliably, instead of guessing.
+5. **Arrive for real.** Arrival is only declared within a radius set by how accurate the GPS actually is, and it needs consecutive confirming fixes, so a single GPS jump can't trigger it.
+
+No account and no tracking. Your parking spot is stored only on the phone. The only network request asks the routing server for a walking route, which means sending it your current position and the car's.
+
+Built with Expo / React Native and works on Android and iOS. Routes come from a free public OSRM server, or one you host yourself (see below).
 
 ## Run it
 
