@@ -91,7 +91,30 @@ cmake.dir=C\:/Users/<you>/AppData/Local/Android/Sdk/cmake/3.31.6
 
 `-PreactNativeArchitectures=arm64-v8a` builds for 64-bit phones only (about 4× faster). Leave it off for a universal APK.
 
-The APK lands in `android/app/build/outputs/apk/release/app-release.apk`. It's signed with the debug key, which is fine for installing on your own phone. Publishing to Google Play needs your own release keystore.
+The APK lands in `android/app/build/outputs/apk/release/app-release.apk`.
+
+## Google Play (AAB)
+
+```powershell
+cd android; .\gradlew.bat bundleRelease
+```
+
+The bundle lands in `android/app/build/outputs/bundle/release/app-release.aab`. Don't pass the architectures flag here: Play needs every architecture and sends each phone only its own.
+
+**Signing.** Release builds are signed with your Play *upload key* by [`plugins/withReleaseSigning.js`](plugins/withReleaseSigning.js), which reads it from Gradle properties outside the repo (`%USERPROFILE%\.gradle\gradle.properties`):
+
+```properties
+CARPIN_UPLOAD_STORE_FILE=C:/Users/<you>/keystores/carpin-upload.jks
+CARPIN_UPLOAD_KEY_ALIAS=carpin-upload
+CARPIN_UPLOAD_STORE_PASSWORD=...
+CARPIN_UPLOAD_KEY_PASSWORD=...
+```
+
+Create the key once with `keytool -genkeypair -keystore carpin-upload.jks -alias carpin-upload -keyalg RSA -keysize 2048 -validity 10000` (keytool ships with Android Studio in `jbr\bin`). Back up the `.jks` file and its password: every update must be signed with it. Without these properties, release builds fall back to the debug key with a warning. That's fine for sideloading an APK, but Play rejects it.
+
+Play App Signing re-signs the app with Google's own *app signing key*. The upload key is only how Play knows an upload came from you.
+
+Bump `version` (and `android.versionCode`) in `app.json` for every upload.
 
 ## Checks
 
